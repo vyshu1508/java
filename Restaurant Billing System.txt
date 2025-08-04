@@ -1,0 +1,196 @@
+Project Title: Restaurant Billing System 
+
+Objective
+To implement a restaurant billing system using the concept of polymorphism in Java. The system should handle different types of food orders such as dine-in, takeaway, and delivery. Each type calculates the bill based on the number of items ordered, applies specific charges, adds GST at 5 percent, and provides a 10 percent discount if the final bill exceeds ₹1000.
+
+Class Structure and Requirements
+
+Class FoodItem
+This is the base class that contains common food order information such as itemId, itemName, unitPrice, and quantity. It includes two methods.
+calculateBill returns the final total after applying GST and discount rules
+displayDetails prints itemId, itemName, unit price, quantity, charges, GST, discount (if any), and total bill
+
+Class DineIn extends FoodItem
+This class has an additional field called serviceCharge
+calculateBill is overridden to calculate base cost as unitPrice multiplied by quantity, then add serviceCharge, then add 5 percent GST. If the total exceeds ₹1000, a 10 percent discount is applied.
+displayDetails prints all item details including service charge, GST, discount (if applicable), and total bill
+
+Class Takeaway extends FoodItem
+This class has an additional field called packingCharge
+calculateBill is overridden to calculate base cost as unitPrice multiplied by quantity, then add packingCharge, then 5 percent GST, and discount if applicable
+displayDetails prints item details including packing charge, GST, discount, and final total
+
+Class Delivery extends FoodItem
+This class includes a deliveryFee field
+calculateBill is overridden to calculate base cost as unitPrice multiplied by quantity, then add deliveryFee, apply 5 percent GST, and 10 percent discount if applicable
+displayDetails prints item details including delivery fee, GST, discount, and final bill
+
+Main Class
+In the main method, create objects of DineIn, Takeaway, and Delivery. Assign values for itemId, itemName, unitPrice, quantity, and additional charges directly. Store the objects in an array of type FoodItem. Call displayDetails on each object using the FoodItem reference. This demonstrates runtime polymorphism through method overriding.
+
+Sample Output
+
+Food Item Record
+ID F101
+Name Paneer Butter Masala
+Unit Price 250.0
+Quantity 4
+Service Charge 50.0
+Subtotal 1000.0
+GST 52.5
+Discount 105.25
+Total Bill 997.25
+
+Food Item Record
+ID F102
+Name Veg Biryani
+Unit Price 180.0
+Quantity 2
+Packing Charge 20.0
+Subtotal 360.0
+GST 19.0
+Discount 0.0
+Total Bill 399.0
+
+Food Item Record
+ID F103
+Name Chicken Pizza
+Unit Price 300.0
+Quantity 4
+Delivery Fee 40.0
+Subtotal 1240.0
+GST 64.5
+Discount 130.45
+Total Bill 1174.05
+
+Note
+This project demonstrates polymorphism using method overriding in Java. It shows how a parent class can define a common interface, while child classes customize the bill calculation logic with specific rules for charges, GST, and discounts. The project applies object-oriented principles to simulate real-world billing behavior in a restaurant context.
+
+
+
+CODE:
+
+class FoodItem{
+    String itemId;
+    String itemName;
+    double unitPrice;
+    int quantity;
+    double charges;
+    double subtotal;
+    double GST;
+    double discount;
+    double totalbill;
+    void calculateBill(){
+        subtotal = unitPrice * quantity;
+        GST=subtotal*0.05;
+        double finalprice=subtotal+GST;
+        if(finalprice>1000){
+            discount=finalprice*0.1;
+        }
+        else{
+            discount=0;
+        }    
+        totalbill=finalprice-discount;
+    }
+    void displayDetails(){
+        System.out.println("FoodItem Record");
+        System.out.println("itemId : "+itemId);
+        System.out.println("itemName : "+itemName);
+        System.out.println("unitPrice : "+unitPrice);
+        System.out.println("quantity : "+quantity);
+        System.out.println("charges : "+charges);
+        System.out.println("subtotal : "+subtotal);
+        System.out.println("GST : "+GST);
+        System.out.println("discount : "+discount);
+        System.out.println("totalbill :"+totalbill);
+    }
+}
+class DineIn extends FoodItem{
+    double serviceCharge;
+    public DineIn(String itemId, String itemName, double unitPrice, int quantity, double serviceCharge) {
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
+        this.serviceCharge = serviceCharge;
+        this.charges = 0; 
+    }
+    @Override
+    void calculateBill(){
+        subtotal=unitPrice*quantity+serviceCharge;
+        GST=subtotal*0.05;
+        double finalprice=subtotal+GST;
+        if(finalprice>1000){
+            discount=finalprice*0.1;
+        }
+        else{
+            discount=0;
+        }    
+        totalbill=finalprice-discount;
+        charges=serviceCharge;
+    }
+}
+class Takeaway extends FoodItem{
+    double packingCharge;
+    public Takeaway(String itemId, String itemName, double unitPrice, int quantity,double packingCharge) {
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
+        this.packingCharge =packingCharge;
+        this.charges = 0; 
+    }
+    @Override
+    void calculateBill(){
+        subtotal=unitPrice*quantity+packingCharge;
+        GST=subtotal*0.05;
+        double finalprice=subtotal+GST;
+        if(finalprice>1000){
+            discount=finalprice*0.1;
+        }
+        else{
+            discount=0;
+        }    
+        totalbill=finalprice-discount;
+        charges=packingCharge;
+    }
+}
+class Delivery extends FoodItem{
+    double deliveryfee;
+    public Delivery(String itemId, String itemName, double unitPrice, int quantity,double deliveryfee) {
+        this.itemId = itemId;
+        this.itemName = itemName;
+        this.unitPrice = unitPrice;
+        this.quantity = quantity;
+        this.deliveryfee =deliveryfee;
+        this.charges = 0; 
+    }
+    @Override
+    void calculateBill(){
+        subtotal=unitPrice*quantity+deliveryfee;
+        GST=subtotal*0.05;
+        double finalprice=subtotal+GST;
+        if(finalprice>1000){
+            discount=finalprice*0.1;
+        }
+        else{
+            discount=0;
+        }    
+        totalbill=finalprice-discount;
+        charges=deliveryfee;
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        FoodItem f;
+        f=new DineIn("F101","Paneer Butter masala",250,4,50);
+        f.calculateBill();
+        f.displayDetails();
+        f=new Takeaway("F102","Veg Briyani",180,2,20);
+        f.calculateBill();
+        f.displayDetails();
+        f=new Delivery("F103","Chicken Pizza",300,4,40);
+        f.calculateBill();
+        f.displayDetails();
+    }
+}

@@ -1,0 +1,262 @@
+Project Title: Music Playlist Manager 
+
+Objective
+To implement a music playlist management system in Java using core Object-Oriented Programming concepts such as encapsulation, abstraction, inheritance, and polymorphism. The system allows users to add, view, update, and delete songs in a playlist, and simulate playing songs. The application demonstrates CRUD operations in a menu-driven format.
+
+Class Structure and Requirements
+
+Class Song
+This class holds common song properties such as songId, title, artist, duration, and genre. All fields are private and accessed using getters and setters to demonstrate encapsulation. The class includes a toString() method that returns all song details in formatted form.
+
+Class Playlist
+This class manages a collection of Song objects using an ArrayList. It contains methods to perform all CRUD operations:
+
+addSong(Song song)
+viewSongs()
+updateSong(String songId,Song updatedSong)
+removeSong(String songId)
+playSong(String songId)
+
+The viewSongs method prints each song using toString(). playSong simulates playback by displaying the song's title and artist.
+
+Main Class
+In the main() method, the program uses a menu-driven interface to allow users to:
+
+Add a new song
+View all songs in the playlist
+Update a song’s details
+Delete a song from the playlist
+Play a song
+Exit
+
+Song details are entered directly by the user via console input.
+
+Sample Output:
+
+--- Music Playlist Manager ---
+1. Add Song
+2. View Songs
+3. Update Song
+4. Delete Song
+5. Play Song
+6. Exit
+
+Enter your choice: 1
+Enter Song ID: S101
+Enter Title: Believer
+Enter Artist: Imagine Dragons
+Enter Duration (in seconds): 204
+Enter Genre: Rock
+Song added successfully!
+
+Enter your choice: 2
+--- Playlist ---
+ID: S101 | Believer by Imagine Dragons | Genre: Rock | Duration: 204 sec
+
+Enter your choice: 5
+Enter Song ID to play: S101
+Playing 'Believer' by Imagine Dragons...
+
+
+Note:
+This project demonstrates complete use of OOP principles:
+
+Encapsulation: Secure access to song fields via getters/setters.
+
+Abstraction: Playlist class abstracts song management functionality.
+
+Polymorphism(partially): You can extend Song class for specialized types like MP3Song or FLACSong and override methods like play().
+
+
+
+
+CODE:
+
+
+
+import java.util.*;
+class Song {
+    private String songId;
+    private String title;
+    private String artist;
+    private int duration;
+    private String genre;
+    public Song(String songId, String title, String artist, int duration, String genre) {
+        this.songId = songId;
+        this.title = title;
+        this.artist = artist;
+        this.duration = duration;
+        this.genre = genre;
+    }
+    public void setSongId(String songId) { 
+        this.songId = songId; 
+    }
+    public void setTitle(String title) {
+        this.title = title; 
+    }
+    public void setArtist(String artist) { 
+        this.artist = artist; 
+    }
+    public void setDuration(int duration) {
+        this.duration = duration;
+    }
+    public void setGenre(String genre) { 
+        this.genre = genre; 
+    }
+    public String getSongId() {
+        return songId; 
+    }
+    public String getTitle() { 
+        return title; 
+    }
+    public String getArtist() { 
+        return artist; 
+    }
+    public int getDuration() {
+         return duration; 
+    }
+    public String getGenre() { 
+         return genre; 
+    }
+    @Override
+    public String toString() {
+         return "ID: " + songId + " | " + title + " by " + artist + " | Genre: " + genre + " | Duration: " + duration + " sec";
+    }
+}
+class Playlist{
+    private ArrayList<Song> songs;
+    public Playlist() {
+        songs = new ArrayList<>();
+    }
+    public void addSong(Song song) {
+        songs.add(song);
+        System.out.println("Song added successfully!");
+    }
+    public void viewSongs() {
+        if (songs.isEmpty()) {
+            System.out.println("Playlist is empty.");
+            return;
+        }
+        System.out.println("--- Playlist ---");
+        for (Song song : songs) {
+            System.out.println(song);
+        }
+    }
+    public void updateSong(String songId, Song updatedSong) {
+        for (int i = 0; i < songs.size(); i++) {
+            if (songs.get(i).getSongId().equals(songId)) {
+                songs.set(i, updatedSong);
+                System.out.println("Song updated successfully!");
+                return;
+            }
+        }
+        System.out.println("Song not found!");
+    }
+    public void removeSong(String songId) {
+        Iterator<Song> iterator = songs.iterator();
+        while (iterator.hasNext()) {
+            Song song = iterator.next();
+            if (song.getSongId().equals(songId)) {
+                iterator.remove();
+                System.out.println("Song removed successfully!");
+                return;
+            }
+        }
+        System.out.println("Song not found!");
+    }
+    public void playSong(String songId) {
+        for (Song song : songs) {
+            if (song.getSongId().equals(songId)) {
+                System.out.println("Playing '" + song.getTitle() + "' by " + song.getArtist() + "...");
+                return;
+            }
+        }
+        System.out.println("Song not found!");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Playlist playlist = new Playlist();
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+        do {
+            System.out.println("\n--- Music Playlist Manager ---");
+            System.out.println("1. Add Song");
+            System.out.println("2. View Songs");
+            System.out.println("3. Update Song");
+            System.out.println("4. Delete Song");
+            System.out.println("5. Play Song");
+            System.out.println("6. Exit");
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine(); 
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter Song ID: ");
+                    String id = scanner.nextLine();
+                    System.out.print("Enter Title: ");
+                    String title = scanner.nextLine();
+                    System.out.print("Enter Artist: ");
+                    String artist = scanner.nextLine();
+                    System.out.print("Enter Duration (in seconds): ");
+                    int duration = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.print("Enter Genre: ");
+                    String genre = scanner.nextLine();
+                    Song song = new Song(id, title, artist, duration, genre);
+                    playlist.addSong(song);
+                    break;
+                case 2:
+                    playlist.viewSongs();
+                    break;
+                case 3:
+                    System.out.print("Enter Song ID to update: ");
+                    String updateId = scanner.nextLine();
+                    System.out.print("Enter New Title: ");
+                    String newTitle = scanner.nextLine();
+                    System.out.print("Enter New Artist: ");
+                    String newArtist = scanner.nextLine();
+                    System.out.print("Enter New Duration (in seconds): ");
+                    int newDuration = scanner.nextInt();
+                    scanner.nextLine();
+                    System.out.print("Enter New Genre: ");
+                    String newGenre = scanner.nextLine();
+                    Song updatedSong = new Song(updateId, newTitle, newArtist, newDuration, newGenre);
+                    playlist.updateSong(updateId, updatedSong);
+                    break;
+                case 4:
+                    System.out.print("Enter Song ID to delete: ");
+                    String deleteId = scanner.nextLine();
+                    playlist.removeSong(deleteId);
+                    break;
+                case 5:
+                    System.out.print("Enter Song ID to play: ");
+                    String playId = scanner.nextLine();
+                    playlist.playSong(playId);
+                    break;
+                case 6:
+                    System.out.println("Exiting Music Playlist Manager. Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again!");
+            }
+        } while (choice != 6);
+    }
+}
+
+
+        
+
+
+
+    
+
+
+
+
+
+    
+
+
+
+

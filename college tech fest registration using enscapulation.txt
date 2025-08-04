@@ -1,0 +1,69 @@
+class Participant{
+    private int participantId;
+    private String name;
+    private double baseRegistrationFee;
+    private int numberOfEvents;
+    private double eventChargePerEvent;
+    private double totalfee;
+    public void setParticipantId(int p){
+        participantId=p;
+    }
+    public void setName(String n){
+        name=n;
+    }
+    public void setBaseRegistrationFee(double b){
+        baseRegistrationFee=b;
+    }
+    public void setNumberOfEvents(int o){
+        numberOfEvents=o;
+    }
+    public void setEventChargePerEvent(double e){
+        eventChargePerEvent=e;
+    }
+    public int getParticipantId(){
+        return participantId;
+    }
+    public String getName(){
+        return name;
+    }
+    public double getBaseRegistrationFee(){
+        return baseRegistrationFee;
+    }
+    public int getNumberOfEvents(){
+        return numberOfEvents;
+    }
+    public double getEventChargePerEvent(){
+        return eventChargePerEvent;
+    }
+    public double calculateTotalFee(){
+        return baseRegistrationFee + (numberOfEvents * eventChargePerEvent);
+        //System.out.println("total fee="+totalfee); 
+    }
+   
+    void displayDetails(){
+        System.out.println("participantId:"+getParticipantId());
+        System.out.println("name:"+getName());
+        System.out.println("baseRegistrationFee:"+getBaseRegistrationFee());
+        System.out.println("Eventcharges:"+getNumberOfEvents()+"@"+getEventChargePerEvent()+"/event");
+        System.out.println("totalfee:"+calculateTotalFee());
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        Participant s=new Participant();
+        s.setParticipantId(501);
+        s.setName("Rahul");
+        s.setBaseRegistrationFee(200.0);
+        s.setNumberOfEvents(3);
+        s.setEventChargePerEvent(100.0);
+        s.displayDetails();
+   //     System.out.println(s.getParticipantId());
+     //   System.out.println(s.getName());
+       // System.out.println(s.getBaseRegistrationFee());
+        //System.out.println(s.getNumberOfEvents());
+        //System.out.println(s.getEventChargePerEvent());
+        //System.out,println(s.)
+
+    }
+}
+    

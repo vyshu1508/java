@@ -1,0 +1,124 @@
+Project Title: Movie Ticket Booking System using Java Abstraction
+
+Objective
+To implement a movie ticket booking system using the concept of abstraction in Java. The system should handle different types of movies such as Telugu movie, Hindi movie, and English movie. Each type of movie has its own base ticket price. The total ticket cost is calculated by multiplying the ticket price with the number of tickets and applying a 5 percent GST. Additionally, the system enforces a constraint that a person can book a maximum of 6 tickets per movie.
+
+Class Structure and Requirements
+
+Abstract Class Movie
+This is the abstract base class containing common fields such as movieId, title, ticketPrice, and numberOfTickets. It defines an abstract method calculatePrice that returns the final cost including GST. It also includes a method displayDetails that prints the movieId, title, ticket price, number of tickets, and total cost. If the number of tickets requested exceeds 6, a message is displayed and the price is not calculated.
+
+Class TeluguMovie extends Movie
+This class provides an implementation of calculatePrice by multiplying ticketPrice with numberOfTickets and applying 5 percent GST on the total.
+
+Class HindiMovie extends Movie
+This class implements calculatePrice by first multiplying ticketPrice with numberOfTickets, applying a 10 percent discount on the result, and then adding 5 percent GST to the discounted amount.
+
+Class EnglishMovie extends Movie
+This class implements calculatePrice by multiplying ticketPrice with numberOfTickets, adding a fixed 3D charge of 50 per ticket, and then applying 5 percent GST on the total.
+
+Main Class
+In the main method, create objects of TeluguMovie, HindiMovie, and EnglishMovie. Assign values for movieId, title, ticketPrice, and numberOfTickets directly. Store all objects in an array of type Movie. Use a loop to call displayDetails for each movie. The method should only calculate and display the total price if the number of tickets requested is 6 or less.
+
+Sample Output
+
+Movie Record
+ID M101
+Title RRR
+Ticket Price 150.0
+Number of Tickets 3
+Total Price 472.5
+
+Movie Record
+ID M102
+Title Pathaan
+Ticket Price 200.0
+Number of Tickets 2
+Total Price 378.0
+
+Movie Record
+ID M103
+Title Avatar
+Ticket Price 250.0
+Number of Tickets 7
+Booking Failed: Cannot book more than 6 tickets
+
+Note
+This project demonstrates abstraction using abstract classes and methods. The Movie class provides a shared structure for all movie types while delegating the specific price calculation logic to each subclass. A validation step is added to enforce the maximum booking limit of 6 tickets. The system ensures consistency while allowing flexibility in pricing rules and conditions per movie type.
+
+
+CODE:
+
+abstract class Movie{
+    String movieId,title;
+    double ticketPrice,gst,totalcost;
+    int numberoftickets;
+    void calculateprice(String movieId,String title,double ticketPrice,int numberoftickets){
+        this.movieId = movieId;
+        this.title = title;
+        this.ticketPrice = ticketPrice;
+        this.numberoftickets = numberoftickets;
+        double basecost=ticketPrice*numberoftickets;
+        gst=basecost*0.05;
+        totalcost=basecost+gst;
+    }
+    void displaydetails(){
+        System.out.println("movieId:"+movieId);
+        System.out.println("title:"+title);
+        System.out.println("ticketPrice:"+ticketPrice);
+        System.out.println("numberoftickets:"+numberoftickets);
+        if (numberoftickets > 6) {
+            System.out.println("Booking Failed: Cannot book more than 6 tickets");
+        } else {
+            System.out.println("total Price: " + totalcost);
+        }
+    }
+    
+}
+class telugumovie extends Movie{
+    void calculateprice(String movieId,String title,double ticketPrice,int numberoftickets){
+        super.calculateprice(movieId, title, ticketPrice, numberoftickets);
+    }
+}
+class hindimovie extends Movie{
+    void calculateprice(String movieId,String title,double ticketPrice,int numberoftickets){
+        this.movieId = movieId;
+        this.title = title;
+        this.ticketPrice = ticketPrice;
+        this.numberoftickets = numberoftickets;
+        double basecost=ticketPrice*numberoftickets;
+        double discount=basecost*0.1;
+        double result=basecost-discount;        
+        gst=result*0.05;
+        totalcost=result+gst;
+    }
+    
+}
+class englishmovie extends Movie{
+//    @Override
+    void calculateprice(String movieId,String title,double ticketPrice,int numberoftickets){
+        this.movieId = movieId;
+        this.title = title;
+        this.ticketPrice = ticketPrice;
+        this.numberoftickets = numberoftickets;
+        double basecost=ticketPrice*numberoftickets;
+        double charge=50;
+        double result=basecost+charge;
+        gst=result*0.05;
+        totalcost=result+gst;
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        telugumovie ob=new telugumovie();
+        ob.calculateprice("M101","bahubali",150,3);
+        ob.displaydetails();
+        hindimovie o=new hindimovie();
+        o.calculateprice("M102","pathaan",200.0,2);
+        o.displaydetails();
+        englishmovie b=new englishmovie();
+        b.calculateprice("M103","avatar",250.0,7);
+        b.displaydetails();
+        
+    }
+}
